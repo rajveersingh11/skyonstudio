@@ -13,6 +13,7 @@ qr.png
 *.log
 dist/
 frontend/dist/
+skyonstudio-auth/
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*

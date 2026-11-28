@@ -76,7 +76,7 @@ export default function App() {
     }).catch(err => {
       if (!active) return;
       api.setCsrfToken(null);
-      const needsLogin = err.message === 'Authentication required.';
+      const needsLogin = err.message === 'Authentication required.' || err.message === 'unauthenticated';
       setAuth({ loading: false, user: null, error: needsLogin ? null : err.message });
     });
     return () => { active = false; };

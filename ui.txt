@@ -1,0 +1,64 @@
+You are a senior product designer and frontend engineer. Design a polished, production-ready dashboard UI/UX for SKYON WhatsApp Studio, an AI-driven B2B lead intelligence and WhatsApp outreach platform.
+
+Product summary:
+SKYON WhatsApp Studio ingests raw business contact lists (CSV from Google Maps or scrapers) across clinics, real estate, jewellery, salons, gyms, and B2B. It cleans Indian phone numbers (+91), removes duplicates, and auto-classifies each business's industry. A headless Chrome browser researches each business's website, reviews, and specialties. The platform combines these findings with matching peer case studies from a local RAG knowledge base, then uses Gemini AI to write a personalized WhatsApp pitch. Messages are sent through connected WhatsApp sessions with randomized 45-90 second human-like delays and daily safety caps. The user keeps full control: every message can be previewed, edited, or test-sent.
+
+Brand colors:
+
+Primary accent: #ff8a3d (warm orange) for CTAs, active states, highlights, progress
+Secondary accent: #4338ca (indigo) for headers, links, selected states, charts
+Support them with neutral slate/gray surfaces, plus green/amber/red for success/warning/error status
+Offer light mode as default with a dark mode toggle
+
+Design style: Modern SaaS, clean, spacious, rounded corners (12-16px), soft shadows, subtle gradients blending indigo to orange for hero and accent areas. Use Inter or Plus Jakarta Sans. Friendly but professional, with micro-interactions and smooth transitions.
+
+Layout: Left sidebar navigation (collapsible), top bar with search, notifications, WhatsApp connection status chip, and user avatar. Responsive down to tablet; mobile gets a bottom nav.
+
+Screens to design:
+
+Dashboard / Overview
+KPI cards: Leads Ingested, Researched, Messages Drafted, Sent Today (vs. daily cap), Replies, Appointments Booked
+Funnel chart (Ingest → Research → Draft → Sent → Replied → Booked)
+Industry breakdown donut chart (Clinic, Real Estate, Jewellery, Salon, Gym, B2B)
+Live activity feed ("Researching Smile Dental, South Ext…")
+Safety meter showing daily send cap usage per WhatsApp number
+Step 1: Ingest & Classify
+Drag-and-drop CSV upload zone with sample template download
+After upload: data table showing cleaning results (invalid numbers flagged, duplicates removed, +91 normalized)
+Industry auto-classification badges (color-coded), editable via dropdown
+Summary bar: "1,240 rows → 1,102 valid → 138 removed"
+Primary button: "Start Research"
+Step 2: Live Web Research
+Real-time progress view with a queue of businesses and per-row status (Queued, Searching, Extracted, Failed)
+Expandable row showing discovered data: website, rating (e.g. 4.9★), area, extracted services/specialties as chips
+Browser activity indicator (headless Chrome running) with pause/resume and a "Zero API cost" badge
+Retry failed items
+Step 3: AI Message Studio (the hero screen)
+Three-pane layout: lead list (left), message editor (center), context panel (right)
+Center: WhatsApp-style chat bubble preview of the generated message, with editable text, regenerate, tone selector (Warm / Professional / Concise), and character count
+Right panel: research findings used, the matched RAG case study (e.g. "38 patient bookings in 30 days") with a swap-case-study option, and a personalization score
+Actions: Approve, Edit, Regenerate, Send test to my number, Skip
+Bulk approve with filters
+Step 4: Campaigns & Safe Sending
+WhatsApp sessions manager: connect via QR code or 8-digit pairing code, with per-number health status, daily cap, and sent count
+Campaign scheduler: delay range slider (45-90s), daily cap per number, sending window hours, auto-rotate numbers
+Live send queue with countdown to next message and pause/stop controls
+Safety score indicator with warnings if settings are risky
+Leads & Inbox
+Filterable table (industry, status, area, rating) with a lead detail drawer showing the full timeline: ingested → researched → drafted → sent → replied
+Simple reply inbox with status tags (Interested, Booked, Not Interested)
+Knowledge Base (RAG)
+Case study library as cards, filtered by industry, with metrics and an add/edit modal
+Settings
+Gemini API key, WhatsApp sessions, sending limits, business profile, data export
+
+UX requirements:
+
+A persistent horizontal stepper (Ingest → Research → Draft → Send) showing pipeline progress
+Empty states with friendly illustrations and clear next actions
+Skeleton loaders, toast notifications, confirmation modals before bulk sending
+Keyboard shortcuts in Message Studio (A = approve, E = edit, N = next)
+Accessible: WCAG AA contrast, visible focus states, aria labels
+Human-in-control messaging throughout ("Nothing is sent without your approval")
+
+Deliverables: A fully designed, interactive frontend (React + Tailwind preferred) with realistic Indian business sample data (e.g. "Dr. Sharma's Dental Clinic, South Extension, 4.9★"), a defined design system (colors, typography, spacing, components), and all screens above navigable.

@@ -1,0 +1,31 @@
+{
+  "name": "skyon-whatsapp-bot",
+  "version": "1.0.0",
+  "description": "SKYON IT SOLUTIONS - Intelligent WhatsApp Outreach & Live Web Research Platform",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dashboard": "node server.js",
+    "build": "cd frontend && npm run build",
+    "test": "node --test",
+    "frontend:dev": "cd frontend && npm run dev",
+    "frontend:build": "cd frontend && npm run build",
+    "bot": "node bot.js",
+    "preview": "node bot.js --preview",
+    "research": "node bot.js --research --limit 10",
+    "research:clinics": "node bot.js --mode clinic --research --limit 10",
+    "research:realtors": "node bot.js --mode realestate --research --limit 10",
+    "research:jewellers": "node bot.js --mode jewellery --research --limit 10"
+  },
+  "dependencies": {
+    "@google/genai": "^3.6.1",
+    "csv-parse": "^7.0.3",
+    "csv-stringify": "^6.5.1",
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "multer": "^2.5.0",
+    "puppeteer": "^25.19.0",
+    "qrcode": "^1.5.4",
+    "whatsapp-web.js": "^1.34.8"
+  }
+}

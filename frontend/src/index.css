@@ -1,0 +1,97 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --bg-primary: #f8fafc;
+    --bg-card: #ffffff;
+    --border-color: #e2e8f0;
+    --text-primary: #0f172a;
+    --text-secondary: #64748b;
+  }
+  
+  .dark {
+    --bg-primary: #090d16;
+    --bg-card: #0f172a;
+    --border-color: #1e293b;
+    --text-primary: #f8fafc;
+    --text-secondary: #94a3b8;
+  }
+
+  body {
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  }
+}
+
+/* Custom scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 9999px;
+}
+.dark ::-webkit-scrollbar-thumb {
+  background: #334155;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+.dark ::-webkit-scrollbar-thumb:hover {
+  background: #475569;
+}
+
+/* WhatsApp chat custom background pattern */
+.wa-chat-bg-light {
+  background-color: #efeae2;
+  background-image: radial-gradient(#d5cebe 0.75px, transparent 0.75px);
+  background-size: 14px 14px;
+}
+.dark .wa-chat-bg-dark {
+  background-color: #0c1317;
+  background-image: radial-gradient(#1f2c34 0.75px, transparent 0.75px);
+  background-size: 14px 14px;
+}
+
+/* WhatsApp Chat Bubbles */
+.wa-bubble-sent {
+  background-color: #d9fdd3;
+  color: #111b21;
+  border-radius: 8px 8px 0px 8px;
+  box-shadow: 0 1px 0.5px rgba(11, 20, 26, 0.13);
+}
+.dark .wa-bubble-sent {
+  background-color: #005c4b;
+  color: #e9edef;
+  border-radius: 8px 8px 0px 8px;
+  box-shadow: 0 1px 0.5px rgba(11, 20, 26, 0.25);
+}
+
+.wa-bubble-received {
+  background-color: #ffffff;
+  color: #111b21;
+  border-radius: 8px 8px 8px 0px;
+  box-shadow: 0 1px 0.5px rgba(11, 20, 26, 0.13);
+}
+.dark .wa-bubble-received {
+  background-color: #202c33;
+  color: #e9edef;
+  border-radius: 8px 8px 8px 0px;
+  box-shadow: 0 1px 0.5px rgba(11, 20, 26, 0.25);
+}
+
+/* Animations */
+@keyframes pulseSubtle {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.85; transform: scale(1.02); }
+}
+.animate-pulse-subtle {
+  animation: pulseSubtle 3s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}

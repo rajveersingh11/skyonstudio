@@ -1,0 +1,13 @@
+.git
+.github
+node_modules
+frontend/node_modules
+.env
+.env.*
+!.env.example
+.wwebjs_auth
+.wwebjs_cache
+data/*.db*
+data/uploads
+uploads
+npm-debug.log*

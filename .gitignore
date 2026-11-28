@@ -11,6 +11,8 @@ qr.png
 /data/*.db*
 .system_generated/
 *.log
+dist/
+frontend/dist/
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*

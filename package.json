@@ -3,13 +3,16 @@
   "version": "1.0.0",
   "description": "SKYON IT SOLUTIONS - Intelligent WhatsApp Outreach & Live Web Research Platform",
   "main": "server.js",
+  "workspaces": [
+    "frontend"
+  ],
   "scripts": {
     "start": "node server.js",
     "dashboard": "node server.js",
-    "build": "cd frontend && npm run build",
+    "build": "npm --prefix frontend install && npm --prefix frontend run build && node -e \"const fs=require('fs'); fs.cpSync('public', 'dist', {recursive: true, force: true}); fs.cpSync('public', 'frontend/dist', {recursive: true, force: true});\"",
     "test": "node --test",
     "frontend:dev": "cd frontend && npm run dev",
-    "frontend:build": "cd frontend && npm run build",
+    "frontend:build": "npm --prefix frontend install && npm --prefix frontend run build && node -e \"const fs=require('fs'); fs.cpSync('public', 'dist', {recursive: true, force: true}); fs.cpSync('public', 'frontend/dist', {recursive: true, force: true});\"",
     "bot": "node bot.js",
     "preview": "node bot.js --preview",
     "research": "node bot.js --research --limit 10",

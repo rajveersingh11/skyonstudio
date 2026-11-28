@@ -4,11 +4,13 @@ services:
       context: .
       dockerfile: Dockerfile
     restart: unless-stopped
+    ports:
+      - "${HOST_PORT:-3000}:3000"
     environment:
-      NODE_ENV: production
+      NODE_ENV: ${NODE_ENV:-production}
       PORT: "3000"
-      APP_ORIGIN: ${APP_ORIGIN:?Set APP_ORIGIN in .env}
-      TRUST_PROXY: "1"
+      APP_ORIGIN: ${APP_ORIGIN:-http://localhost:3000}
+      TRUST_PROXY: ${TRUST_PROXY:-1}
       BOOTSTRAP_ADMIN_EMAIL: ${BOOTSTRAP_ADMIN_EMAIL:?Set BOOTSTRAP_ADMIN_EMAIL in .env}
       BOOTSTRAP_ADMIN_PASSWORD: ${BOOTSTRAP_ADMIN_PASSWORD:?Set BOOTSTRAP_ADMIN_PASSWORD in .env}
       GEMINI_API_KEY: ${GEMINI_API_KEY:-}
@@ -29,9 +31,11 @@ services:
       - --no-autoupdate
       - run
       - --token
-      - ${CLOUDFLARE_TUNNEL_TOKEN:?Set CLOUDFLARE_TUNNEL_TOKEN in .env}
+      - ${CLOUDFLARE_TUNNEL_TOKEN:-}
     depends_on:
       - app
+    profiles:
+      - tunnel
 
 volumes:
   skyon_data:

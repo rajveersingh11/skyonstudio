@@ -21,12 +21,17 @@ The current WhatsApp Web browser session and SQLite database need a persistent m
 
 1. Push the source to a private GitHub repository. `.gitignore` excludes `.env`, the local database and uploaded lead files, and WhatsApp session credentials. Review the staged files before the first push.
 2. Provision a Linux VPS with Docker Engine and the Docker Compose plugin. Clone the repository there and create a private `.env` from `.env.example`.
-3. Set `APP_ORIGIN` to your public HTTPS hostname, for example `https://studio.example.com`; set a unique `BOOTSTRAP_ADMIN_EMAIL` and a strong `BOOTSTRAP_ADMIN_PASSWORD` of at least 12 characters; and set `CLOUDFLARE_TUNNEL_TOKEN` to the token for a Cloudflare Tunnel. The Compose file sets `NODE_ENV=production` and trusts the single `cloudflared` proxy hop.
-4. In Cloudflare Zero Trust, create a Tunnel, copy its token into the VPS `.env`, and add a public hostname route. Point the route at `http://app:3000` (the Compose service on the private Docker network).
-5. From the repository directory on the VPS, run:
+3. Configure your deployment mode in `.env`:
+   - **Direct / Standalone Mode**: Set `APP_ORIGIN=http://localhost:3000` (or your domain). Run `docker compose up -d --build`. The application is published on `HOST_PORT` (default 3000).
+   - **Cloudflare Tunnel Mode**: Set `APP_ORIGIN` to your public HTTPS hostname (e.g. `https://studio.example.com`) and set `CLOUDFLARE_TUNNEL_TOKEN` to your tunnel token. In Cloudflare Zero Trust, point the public hostname route to `http://app:3000`. Run `docker compose --profile tunnel up -d --build`. The Compose file sets `TRUST_PROXY=1` for the single `cloudflared` proxy hop.
+4. From the repository directory on the VPS, run:
 
    ```sh
+   # Standalone mode:
    docker compose up -d --build
+
+   # Or Cloudflare Tunnel mode:
+   docker compose --profile tunnel up -d --build
    docker compose logs -f app cloudflared
    ```
 

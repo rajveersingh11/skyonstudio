@@ -236,6 +236,59 @@ async function handleMe(request, env) {
 
 /* ----------------------------------------------------------------- router */
 
+async function proxyToBackend(request, env, url) {
+  if (!env.BACKEND_URL) {
+    return json(
+      {
+        success: false,
+        error: "backend_not_configured",
+        message:
+          "Backend server URL not configured. Set the BACKEND_URL variable or secret in Cloudflare (e.g. your Cloudflare Tunnel hostname) to proxy CSV upload, leads, and WhatsApp operations.",
+      },
+      503,
+    );
+  }
+
+  const targetOrigin = env.BACKEND_URL.replace(/\/+$/, "");
+  const targetUrl = new URL(`${targetOrigin}${url.pathname}${url.search}`);
+
+  const headers = new Headers(request.headers);
+  headers.set("Host", targetUrl.host);
+  headers.set("X-Forwarded-Host", url.host);
+  headers.set("X-Forwarded-Proto", url.protocol.replace(":", ""));
+
+  const init = {
+    method: request.method,
+    headers,
+    redirect: "manual",
+  };
+
+  const method = request.method.toUpperCase();
+  if (["POST", "PUT", "PATCH", "DELETE"].includes(method)) {
+    init.body = request.body;
+    init.duplex = "half";
+  }
+
+  try {
+    const upstreamResponse = await fetch(targetUrl.toString(), init);
+    return new Response(upstreamResponse.body, {
+      status: upstreamResponse.status,
+      statusText: upstreamResponse.statusText,
+      headers: upstreamResponse.headers,
+    });
+  } catch (err) {
+    console.error("Backend proxy error:", err);
+    return json(
+      {
+        success: false,
+        error: "backend_unavailable",
+        message: `Failed to reach backend at ${targetOrigin}: ${err.message}`,
+      },
+      502,
+    );
+  }
+}
+
 async function handleApi(request, env, url) {
   const path = url.pathname.replace(/\/+$/, "") || "/";
   const method = request.method.toUpperCase();
@@ -264,14 +317,20 @@ async function handleApi(request, env, url) {
     return handleMe(request, env);
   }
 
-  return json({ error: "not_found" }, 404);
+  return proxyToBackend(request, env, url);
 }
 
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
 
-    if (url.pathname === "/api" || url.pathname.startsWith("/api/")) {
+    // 1. Health check
+    if (url.pathname === "/api/health") {
+      return json({ ok: true });
+    }
+
+    // 2. Edge Auth routes (D1)
+    if (url.pathname.startsWith("/api/auth/")) {
       try {
         return await handleApi(request, env, url);
       } catch (err) {
@@ -280,7 +339,12 @@ export default {
       }
     }
 
-    // Everything else is the SPA — served from static assets.
+    // 3. All other backend API & SSE routes
+    if (url.pathname === "/api" || url.pathname.startsWith("/api/") || url.pathname.startsWith("/events")) {
+      return await proxyToBackend(request, env, url);
+    }
+
+    // 4. Static assets (SPA)
     return env.ASSETS.fetch(request);
   },
 };

@@ -36,8 +36,8 @@ class AuthService {
     if (!name || name.length > 100) {
       throw new Error('Display name is required and must be 100 characters or fewer.');
     }
-    if (typeof password !== 'string' || password.length < 12 || password.length > 256) {
-      throw new Error('Password must be between 12 and 256 characters.');
+    if (typeof password !== 'string' || password.length < 8 || password.length > 256) {
+      throw new Error('Password must be between 8 and 256 characters.');
     }
     if (!['admin', 'agent'].includes(role)) {
       throw new Error('Role must be admin or agent.');

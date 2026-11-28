@@ -25,7 +25,7 @@ async function requestJson(path, options) {
     throw new Error(`Server returned an invalid response (${res.status}).`);
   }
   if (!res.ok || data?.success === false) {
-    const error = new Error(data?.error || `Request failed (${res.status}).`);
+    const error = new Error(data?.message || data?.error || `Request failed (${res.status}).`);
     error.deliveryAmbiguous = Boolean(data?.deliveryAmbiguous);
     throw error;
   }
@@ -39,6 +39,14 @@ export const api = {
 
   async getCurrentUser() {
     return requestJson('/auth/me');
+  },
+
+  async register(email, password, code) {
+    return requestJson('/auth/register', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ email, password, ...(code ? { code } : {}) }),
+    });
   },
 
   async login(email, password) {

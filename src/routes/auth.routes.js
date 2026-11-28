@@ -34,6 +34,32 @@ function recordFailure(key) {
   loginAttempts.set(key, entry);
 }
 
+router.post('/register', requireSameOrigin, async (req, res) => {
+  try {
+    const body = req.body || {};
+    const email = String(body.email || '').trim().toLowerCase();
+    const displayName = email.split('@')[0] || 'User';
+    const user = await AuthService.createUser({
+      email,
+      displayName,
+      password: body.password,
+      role: 'agent',
+    });
+    const session = await AuthService.login(email, body.password);
+    setSessionCookie(res, session.token);
+    res.status(201).json({
+      success: true,
+      user: session.user,
+      csrfToken: session.csrfToken,
+    });
+  } catch (err) {
+    if (err.errcode === 2067 || err.code === 'SQLITE_CONSTRAINT_UNIQUE' || String(err.message).includes('UNIQUE')) {
+      return res.status(409).json({ success: false, error: 'An account with that email already exists.' });
+    }
+    res.status(400).json({ success: false, error: err.message });
+  }
+});
+
 router.post('/login', requireSameOrigin, async (req, res) => {
   const body = req.body || {};
   const email = String(body.email || '').trim().toLowerCase();

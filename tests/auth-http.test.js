@@ -74,6 +74,17 @@ test('HTTP auth, role checks, WhatsApp session access, and replies outside the w
   });
   assert.equal(createAgent.status, 201);
 
+  const registerUser = await fetch(`${origin}/api/auth/register`, {
+    method: 'POST',
+    headers: { Origin: origin, 'Content-Type': 'application/json' },
+    body: JSON.stringify({ email: 'registered@example.test', password: 'securePassword123' }),
+  });
+  assert.equal(registerUser.status, 201);
+  const registerData = await registerUser.json();
+  assert.equal(registerData.success, true);
+  assert.equal(registerData.user.email, 'registered@example.test');
+  assert.ok(registerUser.headers.get('set-cookie'));
+
   const agentLogin = await fetch(`${origin}/api/auth/login`, {
     method: 'POST',
     headers: { Origin: origin, 'Content-Type': 'application/json' },

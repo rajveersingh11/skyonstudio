@@ -93,7 +93,13 @@ export default function App() {
 
   const handleLogin = async (email, password) => {
     const data = await api.login(email, password);
-    api.setCsrfToken(data.csrfToken);
+    if (data.csrfToken) api.setCsrfToken(data.csrfToken);
+    setAuth({ loading: false, user: data.user, error: null });
+  };
+
+  const handleRegister = async (email, password) => {
+    const data = await api.register(email, password);
+    if (data.csrfToken) api.setCsrfToken(data.csrfToken);
     setAuth({ loading: false, user: data.user, error: null });
   };
 
@@ -110,7 +116,7 @@ export default function App() {
     return <div className="min-h-screen bg-slate-950" aria-label="Checking sign-in" />;
   }
   if (!auth.user) {
-    return <LoginScreen onLogin={handleLogin} error={auth.error} />;
+    return <LoginScreen onLogin={handleLogin} onRegister={handleRegister} error={auth.error} />;
   }
   return (
     <AppProvider user={auth.user} onLogout={handleLogout}>
